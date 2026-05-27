@@ -28,7 +28,7 @@
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.5.1",
     "lucide-react": "^0.468.0",
-    "next": "15.0.4",
+    "next": "15.0.7",
     "next-auth": "5.0.0-beta.25",
     "nodemailer": "^6.9.16",
     "pino": "^9.5.0",
