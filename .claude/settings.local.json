@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir D:\\\\Landingpage XMĐ *)",
+      "Bash(cmd *)",
+      "WebFetch(domain:vinfastnamthang.vn)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npx prisma *)",
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(32\\).toString\\('base64'\\)\\)\")",
+      "Bash(dir D:\\\\Landingpage XMĐ\\\\docs *)",
+      "Bash(dir D:\\\\Landingpage XMĐ\\\\app *)",
+      "Bash(dir D:\\\\Landingpage XMĐ\\\\app\\\\\\(public\\) *)",
+      "Bash(git config *)",
+      "Bash(ssh -T git@github.com)",
+      "Bash(mkdir -p ~/.ssh)",
+      "Bash(ssh-keyscan -t rsa,ecdsa,ed25519 github.com)",
+      "Bash(ssh-keygen -t ed25519 -C \"thanktriet@users.noreply.github.com\" -f ~/.ssh/id_ed25519 -N \"\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(grep -E \"^\\\\.env\\(\\\\.|$\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id       String            @id @default(cuid())
+  slug     String            @unique
+  name     String
+  order    Int               @default(0)
+  vehicles VehicleCategory[]
+}
+
+model Vehicle {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  name        String
+  price       BigInt
+  priceRent   BigInt?
+  rangeKm     Int
+  topSpeed    Int
+  battery     String
+  description String            @db.Text
+  thumbnail   String
+  active      Boolean           @default(true)
+  order       Int               @default(0)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  images      VehicleImage[]
+  categories  VehicleCategory[]
+}
+
+model VehicleImage {
+  id        String  @id @default(cuid())
+  vehicleId String
+  url       String
+  alt       String  @default("")
+  order     Int     @default(0)
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId])
+}
+
+model VehicleCategory {
+  vehicleId  String
+  categoryId String
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([vehicleId, categoryId])
+  @@index([categoryId])
+}
+
+model Banner {
+  id          String    @id @default(cuid())
+  title       String
+  image       String
+  imageMobile String?
+  ctaText     String?
+  ctaUrl      String?
+  position    String
+  active      Boolean   @default(true)
+  order       Int       @default(0)
+  startAt     DateTime?
+  endAt       DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([position, active])
+}
+
+model Post {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String    @db.Text
+  content     String    @db.Text
+  thumbnail   String
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  email       String?
+  message     String?  @db.Text
+  vehicleId   String?
+  vehicleName String?
+  source      String   @default("contact")
+  status      String   @default("new")
+  note        String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model Setting {
+  key   String @id
+  value String @db.Text
+}
